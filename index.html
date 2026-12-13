@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QarzDaftar Pro — Aqlli Nasiya va Mijozlar Boshqaruvi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+  <!-- 3D Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <!-- Main App Shell -->
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header glass-card">
+      <div class="brand-area">
+        <div class="logo-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>QarzDaftar <span class="pro-tag">PRO</span></h1>
+            <span id="header-shop-name" class="shop-pill">Baraka Savdo</span>
+          </div>
+          <p class="brand-sub">Raqamli nasiya va mijozlar nazorati</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-open-portal" class="btn btn-portal" title="Mijoz kabinetini ochish">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Mijoz kabineti</span>
+        </button>
+
+        <button id="btn-open-admin" class="btn btn-icon" title="Sozlamalar va Admin Panel" aria-label="Sozlamalar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button id="btn-add-debt" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Yangi qarz</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card glass-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Jami faol qarzlar</span>
+          <span class="kpi-icon emerald">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+        </div>
+        <div id="kpi-total-active" class="kpi-value">0 so'm</div>
+        <div id="kpi-active-count" class="kpi-foot">0 ta faol mijoz</div>
+      </div>
+
+      <div class="kpi-card glass-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Muddati o'tgan</span>
+          <span class="kpi-icon danger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </span>
+        </div>
+        <div id="kpi-overdue-amount" class="kpi-value text-danger">0 so'm</div>
+        <div id="kpi-overdue-count" class="kpi-foot">0 ta kechikkan to'lov</div>
+      </div>
+
+      <div class="kpi-card glass-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Bugun qaytariladigan</span>
+          <span class="kpi-icon warning">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+        </div>
+        <div id="kpi-today-amount" class="kpi-value text-warning">0 so'm</div>
+        <div id="kpi-today-count" class="kpi-foot">0 ta mijoz bugun</div>
+      </div>
+
+      <div class="kpi-card glass-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Jami undirilgan</span>
+          <span class="kpi-icon cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </div>
+        <div id="kpi-collected-amount" class="kpi-value text-emerald">0 so'm</div>
+        <div id="kpi-limit-warn-count" class="kpi-foot">0 ta limitdan oshgan</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-bar glass-card">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Mijoz ismi, telefon raqami yoki 4-raqamli kod bo'yicha qidirish..." />
+      </div>
+
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-filter="all">Barchasi</button>
+        <button class="pill" data-filter="active">Faol</button>
+        <button class="pill" data-filter="overdue">Muddati o'tgan</button>
+        <button class="pill" data-filter="limit">Limitdan oshgan</button>
+        <button class="pill" data-filter="paid">To'langan</button>
+      </div>
+    </section>
+
+    <!-- Customers / Debts List -->
+    <main id="debt-list" class="debt-grid"></main>
+  </div>
+
+  <!-- MODAL 1: Add / Edit Debt -->
+  <div id="modal-debt" class="modal-backdrop hidden">
+    <div class="modal-sheet glass-card">
+      <div class="modal-header">
+        <h2 id="debt-modal-title">Yangi nasiya qo'shish</h2>
+        <button class="btn-close" data-close="modal-debt">&times;</button>
+      </div>
+      <form id="form-debt" class="modal-body">
+        <input type="hidden" id="debt-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="debt-name">Mijoz F.I.Sh *</label>
+            <input type="text" id="debt-name" placeholder="Masalan: Jasurbek Karimov" required />
+          </div>
+          <div class="form-group">
+            <label for="debt-phone">Telefon raqami *</label>
+            <input type="tel" id="debt-phone" placeholder="+998 90 123 45 67" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="debt-amount">Qarz summasi (so'm) *</label>
+            <input type="number" id="debt-amount" min="1000" step="500" placeholder="250000" required />
+          </div>
+          <div class="form-group">
+            <label for="debt-due">Qaytarish sanasi *</label>
+            <input type="date" id="debt-due" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="debt-items">Olingan mahsulotlar / izoh *</label>
+          <textarea id="debt-items" rows="2" placeholder="Masalan: 1 qop un, 5L o'simlik yog'i, shakar 3 kg" required></textarea>
+        </div>
+
+        <div class="code-preview-box">
+          <div>
+            <span class="code-label">Mijoz kirish kodi (Avtomatik):</span>
+            <strong id="debt-access-code" class="code-digits">4829</strong>
+          </div>
+          <button type="button" id="btn-copy-new-code" class="btn btn-sm btn-outline">Nusxa olish</button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-debt">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Partial / Full Payment & Details -->
+  <div id="modal-detail" class="modal-backdrop hidden">
+    <div class="modal-sheet glass-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="detail-name">Mijoz tafsilotlari</h2>
+          <p id="detail-phone" class="muted-text">+998 90 000 00 00</p>
+        </div>
+        <button class="btn-close" data-close="modal-detail">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-code-banner">
+          <div>
+            <span class="muted-text">Mijoz kabineti kirish kodi:</span>
+            <div class="code-display-lg">
+              <span id="detail-code">0000</span>
+              <button type="button" id="btn-copy-detail-code" class="btn btn-sm btn-outline">Kodni nusxalash</button>
+            </div>
+          </div>
+          <button type="button" id="btn-share-code" class="btn btn-sm btn-emerald-soft">Mijozga yuborish</button>
+        </div>
+
+        <div class="detail-stats">
+          <div class="stat-box">
+            <span>Jami olingan</span>
+            <strong id="detail-total">0 so'm</strong>
+          </div>
+          <div class="stat-box">
+            <span>To'langan</span>
+            <strong id="detail-paid" class="text-emerald">0 so'm</strong>
+          </div>
+          <div class="stat-box">
+            <span>Qoldiq qarz</span>
+            <strong id="detail-remaining" class="text-warning">0 so'm</strong>
+          </div>
+        </div>
+
+        <div class="detail-items-box">
+          <span class="label-sm">Olingan mahsulotlar:</span>
+          <p id="detail-items">-</p>
+          <span class="label-sm">Muddat: <strong id="detail-due">-</strong></span>
+        </div>
+
+        <!-- Partial Payment Form -->
+        <form id="form-payment" class="payment-box">
+          <label for="pay-amount">To'lov qabul qilish (qisman yoki to'liq)</label>
+          <div class="payment-input-row">
+            <input type="number" id="pay-amount" min="500" step="500" placeholder="Summani kiriting..." required />
+            <button type="button" id="btn-pay-full" class="btn btn-outline">To'liq</button>
+            <button type="submit" class="btn btn-primary">To'lovni yozish</button>
+          </div>
+        </form>
+
+        <!-- Payment History -->
+        <div class="history-section">
+          <h4>To'lovlar tarixi</h4>
+          <ul id="detail-history" class="history-list"></ul>
+        </div>
+
+        <div class="modal-footer space-between">
+          <button type="button" id="btn-delete-debt" class="btn btn-danger-outline">O'chirish</button>
+          <div class="footer-right-actions">
+            <button type="button" id="btn-send-reminder" class="btn btn-outline">Eslatma yuborish</button>
+            <button type="button" class="btn btn-ghost" data-close="modal-detail">Yopish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Customer Self-Check Portal ("Mijoz kabineti") -->
+  <div id="modal-portal" class="modal-backdrop hidden">
+    <div class="modal-sheet modal-lg glass-card">
+      <div class="modal-header">
+        <div class="portal-header-title">
+          <span class="portal-badge">MIJOZ KABINETI</span>
+          <h2>Shaxsiy nasiya hisobingizni tekshiring</h2>
+        </div>
+        <button class="btn-close" data-close="modal-portal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Disabled State -->
+        <div id="portal-disabled-msg" class="empty-state hidden">
+          <p>Hozirda do'kon ma'muriyati tomonidan mijoz kabineti vaqtincha o'chirilgan.</p>
+        </div>
+
+        <!-- Lookup Form -->
+        <div id="portal-lookup-section">
+          <p class="muted-text mb-12">Faqat o'zingizga tegishli qarzdorlik va to'lovlar tarixini ko'rish uchun telefon raqamingiz hamda do'kon bergan 4-raqamli kodni kiriting.</p>
+          <form id="form-portal-check" class="portal-form">
+            <div class="form-group">
+              <label for="portal-phone">Telefon raqamingiz</label>
+              <input type="tel" id="portal-phone" placeholder="+998 90 123 45 67" required />
+            </div>
+            <div class="form-group">
+              <label for="portal-code">4-raqamli mijoz kodi</label>
+              <input type="text" id="portal-code" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="Masalan: 4829" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Hisobni ko'rish</button>
+          </form>
+          <div id="portal-error" class="error-banner hidden">Telefon raqam yoki 4-raqamli mijoz kodi noto'g'ri!</div>
+        </div>
+
+        <!-- Isolated Customer Result View -->
+        <div id="portal-result-section" class="hidden">
+          <div class="portal-customer-banner">
+            <div>
+              <span class="muted-text">Mijoz:</span>
+              <h3 id="p-cust-name">-</h3>
+              <span id="p-cust-phone" class="muted-text">-</span>
+            </div>
+            <button type="button" id="btn-portal-reset" class="btn btn-sm btn-outline">Boshqa hisob</button>
+          </div>
+
+          <div class="detail-stats">
+            <div class="stat-box">
+              <span>Jami nasiya</span>
+              <strong id="p-total">0 so'm</strong>
+            </div>
+            <div class="stat-box">
+              <span>To'langan summa</span>
+              <strong id="p-paid" class="text-emerald">0 so'm</strong>
+            </div>
+            <div class="stat-box">
+              <span>Qolgan qarz</span>
+              <strong id="p-remaining" class="text-warning">0 so'm</strong>
+            </div>
+          </div>
+
+          <div class="portal-records">
+            <h4>Olingan mahsulotlar va muddatlar</h4>
+            <div id="p-records-list" class="portal-cards"></div>
+          </div>
+
+          <div class="history-section">
+            <h4>To'lovlar tarixi</h4>
+            <ul id="p-history-list" class="history-list"></ul>
+          </div>
+
+          <div class="shop-contact-card">
+            <h4>Do'kon bilan bog'lanish</h4>
+            <p><strong id="p-shop-name">Baraka Savdo</strong> &bull; <span id="p-shop-phone">+998 90 777 88 99</span></p>
+            <p id="p-shop-address" class="muted-text">Xorazm viloyati, Shovot tumani, Markaziy bozor 14-do'kon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Admin Settings Drawer/Modal ("Sozlamalar va Admin Panel") -->
+  <div id="modal-admin" class="modal-backdrop hidden">
+    <div class="modal-sheet modal-lg glass-card">
+      <div class="modal-header">
+        <div>
+          <h2>Sozlamalar va Admin Panel</h2>
+          <p class="muted-text">Do'kon parametrlari, shablonlar, limitlar va ma'lumotlar bazasi</p>
+        </div>
+        <button class="btn-close" data-close="modal-admin">&times;</button>
+      </div>
+
+      <div class="admin-tabs" id="admin-tabs">
+        <button class="admin-tab active" data-tab="tab-profile">Do'kon profili</button>
+        <button class="admin-tab" data-tab="tab-templates">Eslatma shablonlari</button>
+        <button class="admin-tab" data-tab="tab-limits">Qarz limitlari</button>
+        <button class="admin-tab" data-tab="tab-database">Ma'lumotlar bazasi</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- TAB 1: Do'kon profili -->
+        <div id="tab-profile" class="admin-pane active">
+          <form id="form-shop-profile">
+            <div class="form-group">
+              <label for="set-shop-name">Do'kon nomi</label>
+              <input type="text" id="set-shop-name" required />
+            </div>
+            <div class="form-group">
+              <label for="set-shop-phone">Do'kon telefon raqami</label>
+              <input type="tel" id="set-shop-phone" required />
+            </div>
+            <div class="form-group">
+              <label for="set-shop-address">Do'kon manzili</label>
+              <input type="text" id="set-shop-address" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Profilni saqlash</button>
+          </form>
+        </div>
+
+        <!-- TAB 2: Eslatma shablonlari -->
+        <div id="tab-templates" class="admin-pane hidden">
+          <form id="form-templates">
+            <div class="form-group">
+              <label for="set-template">SMS / Telegram eslatma matni</label>
+              <div class="tag-chips">
+                <button type="button" class="tag-chip" data-tag="{ism}">{ism}</button>
+                <button type="button" class="tag-chip" data-tag="{summa}">{summa}</button>
+                <button type="button" class="tag-chip" data-tag="{sana}">{sana}</button>
+                <button type="button" class="tag-chip" data-tag="{dokon}">{dokon}</button>
+              </div>
+              <textarea id="set-template" rows="4" required></textarea>
+            </div>
+            <div class="preview-box">
+              <span class="label-sm">Jonli ko'rinish (Namuna):</span>
+              <p id="template-live-preview"></p>
+            </div>
+            <button type="submit" class="btn btn-primary">Shablonni saqlash</button>
+          </form>
+        </div>
+
+        <!-- TAB 3: Qarz limitlari -->
+        <div id="tab-limits" class="admin-pane hidden">
+          <form id="form-limits">
+            <div class="form-group">
+              <label for="set-max-limit">Bitta mijoz uchun maksimal qarz limiti (so'm)</label>
+              <input type="number" id="set-max-limit" min="50000" step="50000" required />
+              <small class="muted-text">Mijoz qarzi ushbu summadan oshsa, kartochkada "Limitdan oshgan" ogohlantirish belgisi chiqadi.</small>
+            </div>
+            <div class="form-group">
+              <label for="set-default-days">Standart qaytarish muddati (kun)</label>
+              <select id="set-default-days">
+                <option value="1">1 kun</option>
+                <option value="3">3 kun</option>
+                <option value="7">7 kun (1 hafta)</option>
+                <option value="15">15 kun</option>
+                <option value="30">30 kun (1 oy)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Limitlarni saqlash</button>
+          </form>
+        </div>
+
+        <!-- TAB 4: Ma'lumotlar bazasi -->
+        <div id="tab-database" class="admin-pane hidden">
+          <div class="toggle-card">
+            <div>
+              <strong>Mijoz kabinetiga ruxsat</strong>
+              <p class="muted-text">Mijozlar 4-raqamli kod orqali o'z qarzlarini tekshira olishlari</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-portal-enabled" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="db-actions-grid">
+            <button type="button" id="btn-export-json" class="btn btn-outline">JSON Zaxira (Backup) yuklash</button>
+            <label class="btn btn-outline file-upload-btn">
+              JSON Zaxiradan tiklash
+              <input type="file" id="input-import-json" accept=".json" hidden />
+            </label>
+            <button type="button" id="btn-export-csv" class="btn btn-outline">Excel / CSV eksport</button>
+            <button type="button" id="btn-clear-all" class="btn btn-danger-outline">Barcha ma'lumotlarni tozalash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Confirmation Modal -->
+  <div id="modal-confirm" class="modal-backdrop hidden">
+    <div class="modal-sheet modal-sm glass-card">
+      <div class="modal-header">
+        <h3>Tasdiqlash</h3>
+        <button class="btn-close" data-close="modal-confirm">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-text">Haqiqatan ham barcha ma'lumotlarni o'chirmoqchimisiz? Bu amalni ortga qaytarib bo'lmaydi.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-confirm">Bekor qilish</button>
+          <button type="button" id="btn-confirm-yes" class="btn btn-danger">Ha, tozalash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
